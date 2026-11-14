@@ -731,6 +731,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00088906474, -0.00039026327
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Trees_04_021/StaticBody3D" index="0" unique_id=1445119184]
 shape = SubResource("BoxShape3D_eq8xw")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="spotlight" parent_id_path=PackedInt32Array(676214302) index="0" unique_id=1063423541]
+transform = Transform3D(0.01, 0, 0, 0, 0.01, -2.9802316e-10, 0, 0, 0.01, 0, 0.00072767027, 0.0041378806)
+light_color = Color(1, 1, 0.5294118, 1)
+light_energy = 0.099
+omni_range = 2.743433
+
 [node name="StaticBody3D" type="StaticBody3D" parent="Trees_01_122" parent_id_path=PackedInt32Array(889085029) index="0" unique_id=1991273051]
 transform = Transform3D(0.005712141, 2.97531e-10, -0.008208011, -0.008208011, 1.6594114e-09, -0.005712141, 6.3800104e-10, 0.01, 1.1701757e-09, 1.6865225, 0.9433868, 0.009587288)
 

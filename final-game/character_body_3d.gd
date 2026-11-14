@@ -6,9 +6,12 @@ const MOUSE_SENSITIVITY = 0.002
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+var dialogue_active = true
+
 @onready var interaction_ray = $CameraPivot/Camera3D/InteractionRay
 @onready var footstep_player = $FootstepPlayer
 @onready var flashlight_player = $FlashlightPlayer
+@onready var dialogue = $player_ui/DialogueLayer/DialogueContainer
 
 var footstep_timer = 0.0
 var footstep_interval = 1.0
@@ -18,14 +21,31 @@ var flashlight_interval = 1.0
 
 
 func _ready():
-	
-	
+
 	add_to_group("player")
+
+	# Prevent player controls during opening dialogue
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+	await get_tree().process_frame
+
+	if dialogue == null:
+		push_error("DialogueContainer could not be found!")
+		dialogue_active = false
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		return
+
+	await dialogue.play_intro()
+
+	# Restore player controls
+	dialogue_active = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	
-	
+
 
 func _process(_delta: float) -> void:
+
+	if dialogue_active:
+		return
 
 	# Flashlight toggle
 	if Input.is_action_just_pressed("Flashlight"):
@@ -51,6 +71,9 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event):
 
+	if dialogue_active:
+		return
+
 	# Mouse camera movement
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
@@ -61,6 +84,10 @@ func _unhandled_input(event):
 
 
 func _physics_process(delta):
+
+	if dialogue_active:
+		velocity = Vector3.ZERO
+		return
 
 	if not is_on_floor():
 		velocity.y -= gravity * delta

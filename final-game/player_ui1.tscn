@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://px4yheqjqbr2"]
+
+[ext_resource type="PackedScene" uid="uid://cn7hfo6e6os7q" path="res://dialogue_layer.tscn" id="1_ki8m0"]
+
+[node name="player_ui" type="Control" unique_id=78284123]
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=314591921]
+layout_mode = 0
+offset_left = 2.0
+offset_top = -26.0
+offset_right = 136.0
+offset_bottom = 49.0
+text = "[ E ] Interact
+[ F ] Flashlight
+[ W A S D ] Move"
+
+[node name="DialogueLayer" parent="." unique_id=1501996094 instance=ExtResource("1_ki8m0")]

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://j0ph6wybvb7u" path="res://man_tex.png" id="2_01ts8"]
 [ext_resource type="AudioStream" uid="uid://chea1d7wuu2o2" path="res://audiomass-output (2).mp3" id="3_01ts8"]
 [ext_resource type="AudioStream" uid="uid://bx4d3yt3uqhgt" path="res://freesound_community-flashlight-clicking-on-105809.mp3" id="4_nt852"]
+[ext_resource type="PackedScene" uid="uid://px4yheqjqbr2" path="res://player_ui1.tscn" id="5_7vqty"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_01ts8"]
 height = 1.3457031
@@ -337,3 +338,5 @@ volume_db = -10.0
 [node name="FlashlightPlayer" type="AudioStreamPlayer3D" parent="CharacterBody3D" unique_id=1921076217]
 transform = Transform3D(0.9988567, -6.8312866e-10, 0.047804564, 0.04780457, -1.1924195e-07, -0.99885684, 6.3826575e-09, 1.0000001, -1.1907297e-07, -7.275958e-12, -0.02346155, 0.9704474)
 stream = ExtResource("4_nt852")
+
+[node name="player_ui" parent="CharacterBody3D" unique_id=78284123 instance=ExtResource("5_7vqty")]

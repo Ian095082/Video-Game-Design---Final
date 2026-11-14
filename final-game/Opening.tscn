@@ -63,16 +63,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.364584)
 mesh = ExtResource("1_idx68")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="CarMesh" unique_id=1509098970]
-transform = Transform3D(-0.9998737, 0, 0.015893534, 0, 1, 0, -0.015893534, 0, -0.9998737, -0.20446962, 0.9478078, 1.8901005)
+transform = Transform3D(-0.9998737, 0, 0.015893534, 0, 1, 0, -0.015893534, 0, -0.9998737, 0.83947295, 1.0413884, 3.036436)
 light_energy = 10.464
-spot_range = 4096.0
-spot_angle = 8.26092
+light_size = 1.0
+spot_range = 88.0
+spot_angle = 21.0
 
 [node name="SpotLight3D2" type="SpotLight3D" parent="CarMesh" unique_id=1062205686]
-transform = Transform3D(-0.9998311, 0, 0.018383365, 0, 1, 0, -0.018383365, 0, -0.9998311, -1.0245414, 1.0213766, 2.8680496)
+transform = Transform3D(-0.9998311, 0, 0.018383365, 0, 1, 0, -0.018383365, 0, -0.9998311, -0.89034814, 1.0125133, 3.0720577)
 light_energy = 10.465
 light_size = 1.0
-spot_range = 87.739265
+spot_range = 88.0
 spot_angle = 21.80153
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1040794459]
