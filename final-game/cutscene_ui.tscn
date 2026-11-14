@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://c541y6kv2b7iy"]
+
+[sub_resource type="Animation" id="Animation_td72f"]
+resource_name = "Fade"
+length = 0.9
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.001, 0.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t0t40"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/ColorRect:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lkh5i"]
+_data = {
+&"Fade": SubResource("Animation_td72f"),
+&"RESET": SubResource("Animation_t0t40")
+}
+
+[node name="cutscene_ui" type="Control" unique_id=830893236]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1449106364]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=556382668]
+offset_right = 1147.0
+offset_bottom = 632.0
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=215792016]
+libraries/ = SubResource("AnimationLibrary_lkh5i")

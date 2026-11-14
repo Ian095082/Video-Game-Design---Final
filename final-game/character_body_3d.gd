@@ -1,0 +1,120 @@
+
+extends CharacterBody3D
+
+const SPEED = 5.0
+const MOUSE_SENSITIVITY = 0.002
+
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+@onready var interaction_ray = $CameraPivot/Camera3D/InteractionRay
+@onready var footstep_player = $FootstepPlayer
+@onready var flashlight_player = $FlashlightPlayer
+
+var footstep_timer = 0.0
+var footstep_interval = 1.0
+
+var flashlight_timer = 0.0
+var flashlight_interval = 1.0
+
+
+func _ready():
+	
+	
+	add_to_group("player")
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	
+
+func _process(_delta: float) -> void:
+
+	# Flashlight toggle
+	if Input.is_action_just_pressed("Flashlight"):
+		$Flashlight.visible = !$Flashlight.visible
+		$FlashlightPlayer.play()
+
+	# Door interaction
+	if Input.is_action_just_pressed("Interact"):
+
+		interaction_ray.force_raycast_update()
+
+		if interaction_ray.is_colliding():
+			var target = interaction_ray.get_collider()
+
+			while target != null:
+
+				if target.has_method("toggle_door"):
+					target.toggle_door()
+					break
+
+				target = target.get_parent()
+
+
+func _unhandled_input(event):
+
+	# Mouse camera movement
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
+
+	# ESC cursor
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _physics_process(delta):
+
+	if not is_on_floor():
+		velocity.y -= gravity * delta
+
+	# WASD movement
+	var input_dir = Vector2.ZERO
+
+	if Input.is_key_pressed(KEY_W):
+		input_dir.y += 1
+
+	if Input.is_key_pressed(KEY_S):
+		input_dir.y -= 1
+
+	if Input.is_key_pressed(KEY_A):
+		input_dir.x -= 1
+
+	if Input.is_key_pressed(KEY_D):
+		input_dir.x += 1
+
+	input_dir = input_dir.normalized()
+
+	# Flatten forward and right vectors
+	var forward = -global_transform.basis.z
+	forward.y = 0
+	forward = forward.normalized()
+
+	var right = global_transform.basis.x
+	right.y = 0
+	right = right.normalized()
+
+	var direction = (right * input_dir.x + forward * -input_dir.y).normalized()
+
+	if direction:
+		velocity.x = direction.x * SPEED
+		velocity.z = direction.z * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.z = move_toward(velocity.z, 0, SPEED)
+
+	move_and_slide()
+
+	# Footstep sounds
+	var horizontal_speed = Vector2(velocity.x, velocity.z).length()
+
+	if is_on_floor() and horizontal_speed > 0.1:
+
+		footstep_timer -= delta
+
+		if footstep_timer <= 0:
+
+			if footstep_player.stream != null:
+				footstep_player.play()
+
+			footstep_timer = footstep_interval
+
+	else:
+		footstep_timer = 0.0

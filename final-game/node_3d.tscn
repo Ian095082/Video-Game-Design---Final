@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cnmvw6ag50m0f"]
+
+[ext_resource type="PackedScene" uid="uid://blhimao2vpgc7" path="res://Trailer_Park/Models/Trailer_Park.fbx" id="1_noarx"]
+[ext_resource type="PackedScene" uid="uid://cgsijeoynayo1" path="res://male_casual.fbx" id="2_noarx"]
+
+[node name="Node3D" type="Node3D" unique_id=1461757175]
+
+[node name="Trailer_Park" parent="." unique_id=1400378402 instance=ExtResource("1_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4967213, 63.36278, 82.85696)
+
+[node name="male_casual" parent="." unique_id=706452623 instance=ExtResource("2_noarx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.590076, 63.90051, 135.14047)

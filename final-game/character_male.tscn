@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://bmujm15auc662"]
+
+[ext_resource type="PackedScene" uid="uid://gvcv3bap1e3h" path="res://Trailer_Park/Characters/Character_Male.fbx" id="1_re54g"]
+
+[node name="Character_Male" unique_id=388842250 instance=ExtResource("1_re54g")]
+
+[node name="Skeleton3D" parent="." index="0" unique_id=1021350416]
+bones/0/position = Vector3(-1.2868084e-05, 1.0801865, -0.009759586)
+bones/0/rotation = Quaternion(-0.00010591282, 1, 1.3908594e-06, 3.370077e-06)
+bones/1/rotation = Quaternion(0.026812512, 6.2085137e-06, 0.0001057844, 0.99964046)
+bones/7/rotation = Quaternion(0.5373272, -0.46330756, 0.5280892, 0.46663424)
+bones/8/rotation = Quaternion(-0.007272706, 0.99761575, -0.06763545, 0.011636049)
+bones/9/rotation = Quaternion(7.781931e-08, -0.00039112335, 1.9792427e-07, 1)
+bones/10/rotation = Quaternion(-1.1125637e-07, -0.00015488497, 3.724927e-08, 1)
+bones/11/rotation = Quaternion(2.4968415e-08, -0.0009924523, 2.6459387e-07, 0.9999996)
+bones/12/rotation = Quaternion(0.054181896, -5.541221e-08, 0.04349126, 0.9975835)
+bones/13/rotation = Quaternion(-0.009593961, -0.009625006, -0.09587813, 0.9953003)
+bones/15/rotation = Quaternion(0.5341864, 0.46487305, -0.5315094, 0.4647963)
+bones/16/rotation = Quaternion(0.0016572885, 0.99767613, -0.068004996, -0.0038663626)
+bones/17/rotation = Quaternion(-2.4068498e-07, 0.00036131218, 1.0360965e-07, 1)
+bones/18/rotation = Quaternion(2.0124477e-07, -0.0022412082, 1.3795216e-07, 0.99999756)
+bones/19/rotation = Quaternion(-3.1715987e-07, 0.0015322764, 6.1074395e-08, 0.9999989)
+bones/20/rotation = Quaternion(0.075849816, 1.526814e-08, -0.036963433, 0.9964339)
+bones/21/rotation = Quaternion(-0.0072612776, -0.01053741, -0.06517981, 0.99779147)
+bones/23/rotation = Quaternion(-0.0011556356, -0.0016095778, 0.9999869, -0.0047215186)
+bones/24/rotation = Quaternion(0.03651203, -1.2993662e-05, -0.009967213, 0.99928355)
+bones/25/rotation = Quaternion(0.011855505, 0.88868064, -0.45806664, -0.016769888)
+bones/28/rotation = Quaternion(0.0011862655, 0.0044191317, 0.99997944, 0.0045164903)
+bones/29/rotation = Quaternion(0.026477935, -2.9261759e-05, 0.009993772, 0.99959946)
+bones/30/rotation = Quaternion(-0.01180714, 0.8936857, -0.448214, 0.017053608)
+
+[node name="Camera3D" type="Camera3D" parent="Skeleton3D" index="1" unique_id=479361567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0403322, 2.0337553, 1.2023385)
+fov = 72.62135
