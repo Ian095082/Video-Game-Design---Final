@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://px4yheqjqbr2" path="res://player_ui1.tscn" id="5_7vqty"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_01ts8"]
-height = 1.3457031
+height = 1.3100586
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ogyv7"]
 resource_name = "hero"
@@ -131,12 +131,15 @@ transform = Transform3D(1, -1.2823882e-10, -6.98492e-10, 5.4206823e-20, 1.000000
 fov = 79.75193
 
 [node name="InteractionRay" type="RayCast3D" parent="CharacterBody3D/CameraPivot/Camera3D" unique_id=963951320]
-transform = Transform3D(1, -4.7293728e-11, -1.6298151e-09, 4.7293728e-11, 0.99999976, 2.328023e-10, -2.3283087e-10, -2.3280228e-10, 0.99999994, -1.5901608e-10, -1.2399995, 0)
+transform = Transform3D(1, -4.7293728e-11, -1.6298151e-09, 4.7293728e-11, 0.99999976, 2.328023e-10, -2.3283087e-10, -2.3280228e-10, 0.99999994, -1.5748743e-10, -1.2164748, 0.011343926)
 target_position = Vector3(0, 0, -3)
 collide_with_areas = true
 
+[node name="WeaponHolder" type="Node3D" parent="CharacterBody3D/CameraPivot/Camera3D" unique_id=1964610271]
+transform = Transform3D(-4.3711378e-08, 5.4203472e-20, 0.9999997, 0, 0.99999964, 2.864361e-19, -0.99999976, 0, -4.3711374e-08, 0.21478218, -0.6452281, -0.13688697)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=362213468]
-transform = Transform3D(0.1249822, -0.0017710328, -0.0011454712, -0.0011212027, 0.0017133038, -0.12498323, 0.0017864928, 0.12497571, 0.0016971745, 6.437098e-05, -6.226792e-05, -0.004542116)
+transform = Transform3D(0.1249822, -0.0017710328, -0.0011454712, -0.0011211945, 0.0017132956, -0.1249827, 0.0017864845, 0.12497518, 0.0016971662, 9.5934796e-05, -9.280948e-05, 0.048696607)
 shape = SubResource("CapsuleShape3D_01ts8")
 
 [node name="Flashlight" type="SpotLight3D" parent="CharacterBody3D" unique_id=1687624820]
@@ -331,7 +334,7 @@ skin = SubResource("Skin_o58mx")
 skeleton = NodePath("..")
 
 [node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="CharacterBody3D" unique_id=842449241]
-transform = Transform3D(1, 0, 2.220446e-16, 2.9733564e-16, -1.192093e-07, -1.0000001, 3.544517e-23, 1.0000001, -1.192093e-07, 0, 0, 0)
+transform = Transform3D(1, 0, 2.9733554e-16, 2.9733556e-16, -1.192093e-07, -1.0000001, 3.544516e-23, 1.0000001, -1.192093e-07, 0, -3.8100106e-10, 0.0031960686)
 stream = ExtResource("3_01ts8")
 volume_db = -10.0
 

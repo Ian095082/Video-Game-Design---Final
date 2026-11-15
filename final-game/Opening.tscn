@@ -54,6 +54,7 @@ _data = {
 
 [sub_resource type="Environment" id="Environment_rt8m2"]
 ambient_light_source = 3
+ambient_light_color = Color(0, 0, 0.10980392, 1)
 
 [node name="Car" type="Node3D" unique_id=545939562]
 script = ExtResource("1_oiixh")
@@ -89,6 +90,7 @@ near = 0.609
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=471755123]
 root_node = NodePath("../Camera3D")
 libraries/ = SubResource("AnimationLibrary_ahqxp")
+speed_scale = 1.22
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2109616509]
 environment = SubResource("Environment_rt8m2")

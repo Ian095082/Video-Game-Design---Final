@@ -1,14 +1,17 @@
 
 extends CharacterBody3D
 
-const SPEED = 7.0
+const SPEED = 6.5
 const MOUSE_SENSITIVITY = 0.002
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 var dialogue_active = true
 
+var equipped_weapon: Node3D = null
+
 @onready var interaction_ray = $CameraPivot/Camera3D/InteractionRay
+@onready var weapon_holder = $CameraPivot/Camera3D/WeaponHolder
 @onready var footstep_player = $FootstepPlayer
 @onready var flashlight_player = $FlashlightPlayer
 @onready var dialogue = $player_ui/DialogueLayer/DialogueContainer
@@ -68,6 +71,22 @@ func _process(_delta: float) -> void:
 
 				target = target.get_parent()
 
+func equip_weapon(weapon_scene: PackedScene) -> void:
+
+	if weapon_scene == null:
+		return
+
+	if equipped_weapon != null:
+		equipped_weapon.queue_free()
+
+	equipped_weapon = weapon_scene.instantiate()
+	weapon_holder.add_child(equipped_weapon)
+
+	equipped_weapon.position = Vector3.ZERO
+	equipped_weapon.rotation_degrees = Vector3.ZERO
+	equipped_weapon.scale = Vector3(0.25, 0.25, 0.25)
+
+	print("SHOTGUN EQUIPPED!")
 
 func _unhandled_input(event):
 
