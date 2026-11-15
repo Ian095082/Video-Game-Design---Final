@@ -14,4 +14,6 @@ func toggle_door():
 
 	if opened:
 			$AnimationPlayer.play("Door Open")
+	
+	
 		
