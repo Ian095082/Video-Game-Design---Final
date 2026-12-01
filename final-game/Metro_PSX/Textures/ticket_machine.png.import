@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d265p2tjhfcn4"
-path.s3tc="res://.godot/imported/ticket_machine.png-c1245cc291676b9dc6f64240ac1fde0a.s3tc.ctex"
+path.s3tc="res://.godot/imported/ticket_machine.png-8d591cd7e9bb37b5c203df0d95ca22aa.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://Metro_PSX/textures/ticket_machine.png"
-dest_files=["res://.godot/imported/ticket_machine.png-c1245cc291676b9dc6f64240ac1fde0a.s3tc.ctex"]
+source_file="res://Metro_PSX/Textures/ticket_machine.png"
+dest_files=["res://.godot/imported/ticket_machine.png-8d591cd7e9bb37b5c203df0d95ca22aa.s3tc.ctex"]
 
 [params]
 

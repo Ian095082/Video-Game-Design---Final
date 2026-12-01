@@ -87,4 +87,5 @@ Interact={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+renderer/rendering_method="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.080379404, 0.08038654, 0.11929303, 1)

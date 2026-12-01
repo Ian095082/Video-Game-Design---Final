@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d03or6ma1byqa"
-path.s3tc="res://.godot/imported/shotgunShellTexture.jpg-b38f6e3ac07e20dfd419d75c54fbeae1.s3tc.ctex"
+path.s3tc="res://.godot/imported/shotgunShellTexture.jpg-a31d1e4bb9d0c0178711b25e4948efeb.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://PSXShotgunPack[FIXED]/Files/pumpActionShotgun/textures/shotgunShellTexture.jpg"
-dest_files=["res://.godot/imported/shotgunShellTexture.jpg-b38f6e3ac07e20dfd419d75c54fbeae1.s3tc.ctex"]
+source_file="res://PSXShotgunPack[FIXED]/Files/pumpActionShotgun/Textures/shotgunShellTexture.jpg"
+dest_files=["res://.godot/imported/shotgunShellTexture.jpg-a31d1e4bb9d0c0178711b25e4948efeb.s3tc.ctex"]
 
 [params]
 
