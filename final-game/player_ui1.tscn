@@ -17,6 +17,7 @@ offset_right = 136.0
 offset_bottom = 49.0
 text = "[ E ] Interact
 [ F ] Flashlight
-[ W A S D ] Move"
+[ W A S D ] Move
+[ Space ] Advance text"
 
 [node name="DialogueLayer" parent="." unique_id=1501996094 instance=ExtResource("1_ki8m0")]
