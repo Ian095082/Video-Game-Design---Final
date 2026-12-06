@@ -61,10 +61,7 @@ func revive():
 	_set_player_active(true)
 
 
-# TESTING HELPER: press H to hurt yourself. Delete this when done testing.
-func _unhandled_input(event):
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_H:
-		take_hit()
+
 
 
 func _update_bar():

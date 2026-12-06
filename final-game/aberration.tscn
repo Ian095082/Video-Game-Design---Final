@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://xoq26f62g7q1" path="res://aberration_aberration_body.png" id="1_8cd6w"]
 [ext_resource type="Script" uid="uid://b6t1pxhmku6bm" path="res://monster.gd" id="1_kri7y"]
+[ext_resource type="Script" uid="uid://bnnwx4cyq6dhk" path="res://monster_hit_area.gd" id="2_et2pf"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r4rmp"]
+radius = 3.42
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_likh6"]
 radius = 2.281
@@ -3663,6 +3667,12 @@ _data = {
 [node name="CharacterBody3D" type="CharacterBody3D" parent="Aberration_Armature" unique_id=987919284 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.076506734, 0)
 script = ExtResource("1_kri7y")
+
+[node name="Area3D" type="Area3D" parent="Aberration_Armature/CharacterBody3D" unique_id=1023859419]
+script = ExtResource("2_et2pf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Aberration_Armature/CharacterBody3D/Area3D" unique_id=1833547232]
+shape = SubResource("SphereShape3D_r4rmp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Aberration_Armature/CharacterBody3D" unique_id=305482040]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0.06959286, -0.34256873, -0.14469051)
