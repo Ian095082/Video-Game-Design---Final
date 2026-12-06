@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dmhvevhmrr7km" path="res://character_body_3d.gd" id="1_xp2j1"]
 [ext_resource type="Texture2D" uid="uid://j0ph6wybvb7u" path="res://man_tex.png" id="2_01ts8"]
+[ext_resource type="Script" uid="uid://crjh0i67x75xu" path="res://health.gd" id="2_yabin"]
 [ext_resource type="AudioStream" uid="uid://chea1d7wuu2o2" path="res://audiomass-output (2).mp3" id="3_01ts8"]
 [ext_resource type="AudioStream" uid="uid://bx4d3yt3uqhgt" path="res://freesound_community-flashlight-clicking-on-105809.mp3" id="4_nt852"]
 [ext_resource type="PackedScene" uid="uid://px4yheqjqbr2" path="res://player_ui1.tscn" id="5_7vqty"]
@@ -122,6 +123,9 @@ transform = Transform3D(1, 0, 0, 0, -1.1920929e-07, 0.99999994, 0, -0.99999994, 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=651639864 groups=["player"]]
 transform = Transform3D(1, 0, 0, 0, -1.1920927e-07, 0.9999998, 0, -0.9999998, -1.1920927e-07, 0, 0, 0)
 script = ExtResource("1_xp2j1")
+
+[node name="Health" type="Node" parent="CharacterBody3D" unique_id=204394910]
+script = ExtResource("2_yabin")
 
 [node name="CameraPivot" type="Node3D" parent="CharacterBody3D" unique_id=1572003588]
 transform = Transform3D(1, 1.7553248e-10, 4.656613e-10, -2.3283063e-10, -1.1944208e-07, -0.9999999, -4.729376e-11, 0.9999998, -1.1944209e-07, 0, 0, 0)
