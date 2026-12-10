@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://cc7m4klurl4t5"]
 
+[ext_resource type="Script" uid="uid://dh7mhrwwcuqxn" path="res://shotgun.gd" id="1_oyyed"]
 [ext_resource type="PackedScene" uid="uid://c16a4cox3jkhu" path="res://PSXShotgunPack[FIXED]/Files/DoubleBarrelShotgun/Fbx/DoubleBarrelShotgun.fbx" id="1_smp1x"]
 
 [node name="Node3D" type="Node3D" unique_id=761398001]
 transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, -0.16403532, 0.08588123)
+script = ExtResource("1_oyyed")
 
 [node name="DoubleBarrelShotgun" parent="." unique_id=94900297 instance=ExtResource("1_smp1x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.462, -0.128)

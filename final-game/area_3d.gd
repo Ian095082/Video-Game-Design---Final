@@ -59,3 +59,5 @@ func pickup_weapon() -> void:
 		queue_free()
 	else:
 		print("ERROR: PLAYER DOES NOT HAVE equip_weapon()")
+		
+		
