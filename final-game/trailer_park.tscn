@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://bvqamolivajvv" path="res://audiomass-output (3).mp3" id="6_qb18m"]
 [ext_resource type="Script" uid="uid://b5j422g6kjt4s" path="res://door_2.gd" id="7_gbkbk"]
 [ext_resource type="PackedScene" uid="uid://dfutr4jxiiak5" path="res://ShotgunPickup.tscn" id="9_jdk6m"]
+[ext_resource type="Script" uid="uid://ut8srietwvq7" path="res://note.gd" id="10_d7mmn"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_orjr0"]
 sky_top_color = Color(0.051599942, 0.07045058, 0.095584266, 1)
@@ -879,7 +880,10 @@ libraries/ = SubResource("AnimationLibrary_likh6")
 [node name="Door_Mesh" parent="." index="54" unique_id=681393710]
 visible = false
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" parent_id_path=PackedInt32Array(874775011) index="0" unique_id=1981862702]
+[node name="Terrain" parent="." index="55" unique_id=874775011]
+transform = Transform3D(100, 0, 0, 0, -1.1920929e-05, 99.99999, 0, -99.99999, -1.1920929e-05, 6.460923, 0.49595356, 16.957943)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Terrain" index="0" unique_id=1981862702]
 transform = Transform3D(250.00002, 0, 0, 0, 250.00005, -1.8874482e-05, 0, 1.8874482e-05, 250.00005, 9.957701e-05, -4.902482e-06, -0.004019615)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/StaticBody3D" index="0" unique_id=439058947]
@@ -1671,3 +1675,14 @@ autoplay = true
 
 [node name="ShotgunPickup" parent="." index="1567" unique_id=359331550 instance=ExtResource("9_jdk6m")]
 transform = Transform3D(-0.35148814, -0.014532772, 0.9360795, -0.04131111, 0.99914634, 0, -0.9352804, -0.038670484, -0.35178846, 0.043278694, -0.50703603, 18.610603)
+
+[node name="NOTE" type="Node3D" parent="." index="1568" unique_id=553213981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5721395, 0.90551007, 7.1541495)
+script = ExtResource("10_d7mmn")
+note_text = "If you're reading this, I didn't make it...
+
+The SHOTGUN is under the bed in the trailer across the street.
+
+The CAR KEYS are in the mailbox of that trailer.
+
+Don't let the zombie see you.."
