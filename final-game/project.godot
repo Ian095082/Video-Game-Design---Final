@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Final Game"
-run/main_scene="uid://y8k1tlis3p53"
+run/main_scene="uid://cab6xu8ptjarm"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+AmmoManager="*uid://bsxjmvn6ruu35"
 
 [display]
 

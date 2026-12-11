@@ -3,14 +3,15 @@
 [ext_resource type="Texture2D" uid="uid://xoq26f62g7q1" path="res://aberration_aberration_body.png" id="1_8cd6w"]
 [ext_resource type="Script" uid="uid://b6t1pxhmku6bm" path="res://monster.gd" id="1_kri7y"]
 [ext_resource type="Script" uid="uid://bnnwx4cyq6dhk" path="res://monster_hit_area.gd" id="2_et2pf"]
+[ext_resource type="AudioStream" uid="uid://bh4lratf0lrm5" path="res://53439420-flying-monster-screech-01-461221.mp3" id="4_yefe1"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yefe1"]
-radius = 1.3413086
-height = 2.6826172
+radius = 1.1533203
+height = 2.3066406
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_et2pf"]
-radius = 12.854248
-height = 29.829224
+radius = 9.031876
+height = 18.063751
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iv8ms"]
 resource_name = "Aberration_Body"
@@ -3665,22 +3666,28 @@ _data = {
 [node name="aberration" type="Node3D" unique_id=1213033810]
 
 [node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=987919284 groups=["player"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.076506734, 0)
+transform = Transform3D(0.99695325, 0, -0.07800122, 0, 1, 0, 0.07800122, 0, 0.99695325, 0, 0.076506734, 0)
 script = ExtResource("1_kri7y")
+spawn_delay = 50.0
+spawn_sound = ExtResource("4_yefe1")
+dialogue_delay = 0.7
+dialogue_duration = 4.0
+chase_speed = 2.0
 model_y_offset = -1.0
 
 [node name="Area3D" type="Area3D" parent="CharacterBody3D" unique_id=1023859419]
 script = ExtResource("2_et2pf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/Area3D" unique_id=1833547232]
+transform = Transform3D(0.98980504, 0, 0.14240244, 0, 1, 0, -0.14240244, 0, 0.98980504, 0, 0.26220703, 0)
 shape = SubResource("CapsuleShape3D_yefe1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=305482040]
-transform = Transform3D(-0.0021722354, 0, -0.12498113, 0, 0.125, 0, 0.12498113, 0, -0.0021722354, 0.06959286, 0.38381827, -0.14469051)
+transform = Transform3D(-0.002172201, 0, -0.124981664, 0, 0.125, 0, 0.124981664, 0, -0.002172201, 0.06959286, 0.21320784, -0.14469051)
 shape = SubResource("CapsuleShape3D_et2pf")
 
 [node name="Aberration_Armature" type="Node3D" parent="CharacterBody3D" unique_id=1731229008]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -0.076506734, 0)
+transform = Transform3D(0.11201216, 0, -0.9937069, 0, 1, 0, 0.9937069, 0, 0.11201216, 0.50765425, -0.076506734, -0.03971867)
 
 [node name="Skeleton3D" type="Skeleton3D" parent="CharacterBody3D/Aberration_Armature" unique_id=287340443]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)

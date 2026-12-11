@@ -5,7 +5,7 @@ extends Node3D
 # After that, press N any time to read it again.
 
 # The words written on the note. Change them in the Inspector!
-@export_multiline var note_text: String = "If you're reading this, I didn't make it.\n\nThe SHOTGUN is under the bed in the trailer with the broken window.\n\nThe CAR KEYS are in the mailbox by the front gate.\n\nDon't let it see your light."
+@export_multiline var note_text: String = "If you're reading this, I didn't make it.\n\nLocate the shotgun. Survive the night. \n\n Help is on their way."
 # The color of the glow.
 @export var glow_color: Color = Color(1.0, 0.9, 0.6)
 
@@ -138,7 +138,7 @@ func _build_ui():
 	layer.add_child(prompt)
 
 	reread_hint = Label.new()
-	reread_hint.text = "N - read note"
+	reread_hint.text = "N - Read Note"
 	reread_hint.add_theme_font_size_override("font_size", 18)
 	reread_hint.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	reread_hint.grow_horizontal = Control.GROW_DIRECTION_BEGIN

@@ -4,9 +4,9 @@ extends Control
 @onready var dialogue_text: Label = $DialoguePanel/DialogueText
 
 var dialogue_lines = [
-	"What was that...",
-	"Where am I?",
-    "I need to get home."
+	"What was that... [Space]",
+	"Where am I? [Space]",
+    "I need to get home. [Space]"
 ]
 
 var typing_speed = 0.065

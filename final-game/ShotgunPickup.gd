@@ -107,6 +107,8 @@ func pickup_weapon(_player: Node3D) -> void:
 	gun.position = hold_position
 	gun.rotation = Vector3.ZERO
 	gun.scale = Vector3.ONE
+	AmmoManager.add_ammo(0) # NEW: Gives 4 starting shells and shows the HUD
+
 	print("GUN EQUIPPED. script=", gun.get_script(), " cam=", cam.get_path())
 
 	var pickup_root: Node = owner if owner else self

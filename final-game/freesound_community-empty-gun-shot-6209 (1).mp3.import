@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bjtmmsqeq2xya"
+path="res://.godot/imported/freesound_community-empty-gun-shot-6209 (1).mp3-85c107f0d8bb9c86158689a4e32de935.mp3str"
+
+[deps]
+
+source_file="res://freesound_community-empty-gun-shot-6209 (1).mp3"
+dest_files=["res://.godot/imported/freesound_community-empty-gun-shot-6209 (1).mp3-85c107f0d8bb9c86158689a4e32de935.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

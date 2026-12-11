@@ -11,7 +11,7 @@ size = Vector3(2.9108887, 0.50157166, 0.60346127)
 size = Vector3(2.2800865, 1.2782373, 1)
 
 [node name="ShotgunPickup" type="Area3D" unique_id=359331550]
-transform = Transform3D(0.036522564, 0, 0.99933285, 0, 1, 0, -0.99933285, 0, 0.036522564, 0, -0.48183417, 0.07786822)
+transform = Transform3D(0.036522564, 0, 0.99933285, 0, 1, 0, -0.99933285, 0, 0.036522564, 0, -0.48183417, 0.735034)
 
 [node name="DoubleBarrelShotgun" parent="." unique_id=94900297 instance=ExtResource("2_lhv6h")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.6427508, -0.1579001, 0.37254786)

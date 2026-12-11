@@ -1,7 +1,7 @@
 
 extends CharacterBody3D
 
-const SPEED = 6.5
+const SPEED = 4.5
 const MOUSE_SENSITIVITY = 0.002
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")

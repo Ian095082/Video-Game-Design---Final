@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var shot_sound: AudioStream
+@export var empty_sound: AudioStream
 @export var damage_per_pellet := 5.0
 @export var pellets := 8
 @export var spread_degrees := 10.0
@@ -11,6 +12,7 @@ extends Node3D
 @export var volume_db := 6.0
 
 var _audio: AudioStreamPlayer
+var _empty_audio: AudioStreamPlayer
 var _flash_light: OmniLight3D
 var _flash_mesh: MeshInstance3D
 var _can_fire := true
@@ -19,7 +21,6 @@ var _can_fire := true
 func _ready() -> void:
 	print("SHOTGUN SCRIPT READY. held = ", is_in_group("held_weapon"))
 
-	
 	if shot_sound == null and ResourceLoader.exists("res://shot_sound.wav"):
 		shot_sound = load("res://shot_sound.wav")
 	if shot_sound == null:
@@ -30,7 +31,17 @@ func _ready() -> void:
 	_audio.volume_db = volume_db
 	add_child(_audio)
 
-	
+	# Loads your custom file if named empty_sound.wav, otherwise uses _make_empty_sound()
+	if empty_sound == null and ResourceLoader.exists("res://empty_sound.wav"):
+		empty_sound = load("res://empty_sound.wav")
+	if empty_sound == null:
+		empty_sound = _make_empty_sound()
+
+	_empty_audio = AudioStreamPlayer.new()
+	_empty_audio.stream = empty_sound
+	_empty_audio.volume_db = volume_db
+	add_child(_empty_audio)
+
 	if not InputMap.has_action("shoot"):
 		InputMap.add_action("shoot")
 		var ev := InputEventMouseButton.new()
@@ -53,6 +64,24 @@ func _make_shot_sound() -> AudioStreamWAV:
 		var boom := sin(TAU * 70.0 * t) * exp(-t * 14.0)
 		var s: float = clampf((lp * 0.9 + boom * 0.8) * env * 1.5, -1.0, 1.0)
 		data.encode_s16(i * 2, int(s * 32767.0))
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = rate
+	wav.stereo = false
+	wav.data = data
+	return wav
+
+
+func _make_empty_sound() -> AudioStreamWAV:
+	var rate := 22050
+	var count := int(rate * 0.06)
+	var data := PackedByteArray()
+	data.resize(count * 2)
+	for i in count:
+		var t := float(i) / rate
+		var env := exp(-t * 80.0)
+		var click := sin(TAU * 1400.0 * t) * env
+		data.encode_s16(i * 2, int(clampf(click, -1.0, 1.0) * 32767.0))
 	var wav := AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
 	wav.mix_rate = rate
@@ -98,7 +127,6 @@ func _flash() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	
 	if not is_in_group("held_weapon"):
 		return
 	if event.is_action_pressed("shoot") and _can_fire:
@@ -106,6 +134,11 @@ func _input(event: InputEvent) -> void:
 
 
 func _fire() -> void:
+	if not AmmoManager.use_ammo(1):
+		print("EMPTY CLICK")
+		_empty_audio.play()
+		return
+	
 	_can_fire = false
 	print("FIRE")
 	_flash()
@@ -120,7 +153,6 @@ func _fire() -> void:
 	var space := get_world_3d().direct_space_state
 	var spread := deg_to_rad(spread_degrees)
 
-	
 	var exclude: Array[RID] = []
 	var n: Node = get_parent()
 	while n:
