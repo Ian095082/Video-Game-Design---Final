@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bmujm15auc662"]
 
 [ext_resource type="PackedScene" uid="uid://gvcv3bap1e3h" path="res://Trailer_Park/Characters/Character_Male.fbx" id="1_re54g"]
+[ext_resource type="Script" uid="uid://m45ep3qljebn" path="res://playerhealth.gd" id="2_v5bcb"]
 
 [node name="Character_Male" unique_id=388842250 instance=ExtResource("1_re54g")]
+script = ExtResource("2_v5bcb")
 
-[node name="Skeleton3D" parent="." index="0" unique_id=1021350416]
+[node name="Skeleton3D" parent="." index="0" unique_id=1547615188]
 bones/0/position = Vector3(-1.2868084e-05, 1.0801865, -0.009759586)
 bones/0/rotation = Quaternion(-0.00010591282, 1, 1.3908594e-06, 3.370077e-06)
 bones/1/rotation = Quaternion(0.026812512, 6.2085137e-06, 0.0001057844, 0.99964046)

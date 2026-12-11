@@ -1,16 +1,14 @@
 [gd_scene format=3 uid="uid://bncwayh4h3v4d"]
 
 [ext_resource type="PackedScene" uid="uid://c16a4cox3jkhu" path="res://PSXShotgunPack[FIXED]/Files/DoubleBarrelShotgun/Fbx/DoubleBarrelShotgun.fbx" id="1_yboe6"]
-[ext_resource type="Script" uid="uid://dpctetem3wy6t" path="res://area_3d.gd" id="2_ti8b3"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_rt8m2"]
-size = Vector3(4.526428, 0.92736816, 1)
+size = Vector3(4.526428, 0.92736816, 2.3481445)
 
 [node name="DoubleBarrelShotgun" unique_id=94900297 instance=ExtResource("1_yboe6")]
 
 [node name="ShotgunPickup" type="Area3D" parent="." index="0" unique_id=1712533042]
-script = ExtResource("2_ti8b3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ShotgunPickup" index="0" unique_id=1169497270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13223267, 1.5997925, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13223267, 1.5997925, 0.19799805)
 shape = SubResource("BoxShape3D_rt8m2")

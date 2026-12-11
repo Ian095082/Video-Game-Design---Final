@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://dfutr4jxiiak5"]
 
-[ext_resource type="PackedScene" uid="uid://cc7m4klurl4t5" path="res://ShotgunHeld.tscn" id="1_bdgds"]
 [ext_resource type="Script" uid="uid://bxj3kfkwoyj6c" path="res://ShotgunPickup.gd" id="1_lhv6h"]
 [ext_resource type="PackedScene" uid="uid://c16a4cox3jkhu" path="res://PSXShotgunPack[FIXED]/Files/DoubleBarrelShotgun/Fbx/DoubleBarrelShotgun.fbx" id="2_lhv6h"]
-[ext_resource type="Script" uid="uid://dpctetem3wy6t" path="res://area_3d.gd" id="3_leodf"]
+[ext_resource type="PackedScene" uid="uid://cc7m4klurl4t5" path="res://ShotgunHeld.tscn" id="3_lhv6h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e2urk"]
 size = Vector3(2.9108887, 0.50157166, 0.60346127)
@@ -13,12 +12,15 @@ size = Vector3(2.2800865, 1.2782373, 1)
 
 [node name="ShotgunPickup" type="Area3D" unique_id=359331550]
 transform = Transform3D(0.036522564, 0, 0.99933285, 0, 1, 0, -0.99933285, 0, 0.036522564, 0, -0.48183417, 0.07786822)
-script = ExtResource("1_lhv6h")
-weapon_scene = ExtResource("1_bdgds")
+
+[node name="DoubleBarrelShotgun" parent="." unique_id=94900297 instance=ExtResource("2_lhv6h")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.6427508, -0.1579001, 0.37254786)
 
 [node name="Area3D" type="Area3D" parent="." unique_id=2080775362]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49612117, 0)
-script = ExtResource("3_leodf")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009808011, 0.55607617, 0.09485074)
+script = ExtResource("1_lhv6h")
+weapon_scene = ExtResource("3_lhv6h")
+gun_length = 1.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=345453289]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80578643, 0.17308807, 0.32710335)
@@ -28,6 +30,3 @@ shape = SubResource("BoxShape3D_e2urk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49612117, 0)
 shape = SubResource("BoxShape3D_rt8m2")
 debug_fill = false
-
-[node name="DoubleBarrelShotgun" parent="." unique_id=94900297 instance=ExtResource("2_lhv6h")]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.64275086, -0.1579001, 0.37254786)

@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://b5j422g6kjt4s" path="res://door_2.gd" id="7_gbkbk"]
 [ext_resource type="PackedScene" uid="uid://dfutr4jxiiak5" path="res://ShotgunPickup.tscn" id="9_jdk6m"]
 [ext_resource type="Script" uid="uid://ut8srietwvq7" path="res://note.gd" id="10_d7mmn"]
+[ext_resource type="Script" uid="uid://48us30rujtfx" path="res://carevent.gd" id="11_551gg"]
+[ext_resource type="PackedScene" uid="uid://hp2mhh6ok0dh" path="res://Car.tscn" id="12_v7rjp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_orjr0"]
 sky_top_color = Color(0.051599942, 0.07045058, 0.095584266, 1)
@@ -1686,3 +1688,8 @@ The SHOTGUN is under the bed in the trailer across the street.
 The CAR KEYS are in the mailbox of that trailer.
 
 Don't let the zombie see you.."
+
+[node name="CarEvent" type="Node" parent="." index="1569" unique_id=857902545]
+script = ExtResource("11_551gg")
+car_scene = ExtResource("12_v7rjp")
+flip_car = true

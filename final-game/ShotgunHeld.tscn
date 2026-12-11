@@ -5,7 +5,7 @@
 
 [node name="Node3D" type="Node3D" unique_id=761398001]
 transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, -0.16403532, 0.08588123)
-script = ExtResource("1_oyyed")
 
 [node name="DoubleBarrelShotgun" parent="." unique_id=94900297 instance=ExtResource("1_smp1x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.462, -0.128)
+script = ExtResource("1_oyyed")

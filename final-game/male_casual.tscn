@@ -140,7 +140,7 @@ target_position = Vector3(0, 0, -3)
 collide_with_areas = true
 
 [node name="WeaponHolder" type="Node3D" parent="CharacterBody3D/CameraPivot/Camera3D" unique_id=1964610271]
-transform = Transform3D(-4.3711378e-08, 5.4203472e-20, 0.9999997, 0, 0.99999964, 2.864361e-19, -0.99999976, 0, -4.3711374e-08, 0.21478218, -0.6452281, -0.13688697)
+transform = Transform3D(-4.3711378e-08, 5.4203472e-20, 0.9999997, 0, 0.99999964, 2.864361e-19, -0.99999976, 0, -4.3711374e-08, 0.215, -0.2, -0.25)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=362213468]
 transform = Transform3D(0.1249822, -0.0017710328, -0.0011454712, -0.0011211945, 0.0017132956, -0.1249827, 0.0017864845, 0.12497518, 0.0016971662, 9.5934796e-05, -9.280948e-05, 0.048696607)

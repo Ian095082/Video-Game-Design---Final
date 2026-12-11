@@ -1,9 +1,6 @@
 extends Node
-# HEALTH SCRIPT - put this on a plain "Node" that is a CHILD of the Player.
 
-# How many hits the player can take before dying.
 @export var max_health: int = 2
-# Seconds of safety after a hit, so one touch can't take both hits at once.
 @export var invincible_time: float = 1.5
 
 var health: int
@@ -27,7 +24,6 @@ func _ready():
 	_update_bar()
 
 
-# The monster calls this when it hits the player.
 func take_hit():
 	var now = Time.get_ticks_msec() / 1000.0
 	if is_dead or now < invincible_until:

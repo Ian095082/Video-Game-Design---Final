@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://hp2mhh6ok0dh"]
+
+[ext_resource type="ArrayMesh" uid="uid://1fhe2n8uinx0" path="res://Car 01/Car.obj" id="1_1k6jk"]
+[ext_resource type="Script" uid="uid://cih60q4rntkfi" path="res://headlights.gd" id="2_y2uan"]
+
+[node name="Node3D" type="Node3D" unique_id=1996623523]
+
+[node name="Car" type="MeshInstance3D" parent="." unique_id=505353931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.012316108, 0, 0.39567614)
+mesh = ExtResource("1_1k6jk")
+
+[node name="headlights" type="Node3D" parent="Car" unique_id=637142587]
+script = ExtResource("2_y2uan")
+face_backward = true
